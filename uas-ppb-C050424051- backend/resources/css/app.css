@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+[x-cloak] { display: none !important; }
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../../vendor/livewire/livewire/src/**/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-primary-50:  #E3F2FD;
+    --color-primary-100: #BBDEFB;
+    --color-primary-500: #1976D2;
+    --color-primary-600: #1565C0;
+    --color-primary-700: #0D47A1;
+
+    --color-status-tersedia:    #4CAF50;
+    --color-status-digunakan:   #F44336;
+    --color-status-pemeliharaan:#FF9800;
+}
