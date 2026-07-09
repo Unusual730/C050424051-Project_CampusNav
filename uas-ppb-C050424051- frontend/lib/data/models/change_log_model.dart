@@ -1,8 +1,8 @@
 class ChangeLogModel {
   final int id;
-  final int adminId;
+  final int? adminId;
   final String tabel;
-  final int recordId;
+  final String recordId;
   final String aksi;
   final Map<String, dynamic>? dataLama;
   final Map<String, dynamic>? dataBaru;
@@ -23,10 +23,12 @@ class ChangeLogModel {
 
   factory ChangeLogModel.fromJson(Map<String, dynamic> json) {
     return ChangeLogModel(
-      id: json['id'],
-      adminId: json['admin_id'],
+      id: json['id'] is int ? json['id'] : int.parse(json['id'].toString()),
+      adminId: json['admin_id'] == null
+          ? null
+          : int.parse(json['admin_id'].toString()),
       tabel: json['tabel'] ?? '',
-      recordId: json['record_id'],
+      recordId: json['record_id']?.toString() ?? '',
       aksi: json['aksi'] ?? '',
       dataLama: json['data_lama'] as Map<String, dynamic>?,
       dataBaru: json['data_baru'] as Map<String, dynamic>?,

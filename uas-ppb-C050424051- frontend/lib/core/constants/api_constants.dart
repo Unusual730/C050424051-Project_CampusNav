@@ -7,7 +7,7 @@ class ApiConstants {
   //
   // [B] Device fisik via hotspot HP:
   //     Cek IP laptop: cmd → ipconfig → Wi-Fi → IPv4 Address
-  //     Sekarang aktif: 10.10.1.56 (IP laptop di jaringan saat ini)
+  //     Sekarang aktif: 10.82.103.149 (IP laptop di jaringan saat ini)
   //
   // [C] Chrome/web (dijalankan di laptop yang sama dengan server):
   //     'http://127.0.0.1:8000/api'  ← dipakai sekarang, tidak berubah

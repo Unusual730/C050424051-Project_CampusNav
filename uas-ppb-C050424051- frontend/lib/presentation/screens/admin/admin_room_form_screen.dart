@@ -202,11 +202,16 @@ class _AdminRoomFormScreenState extends State<AdminRoomFormScreen> {
                     DropdownButtonFormField<BuildingModel>(
                       // ignore: deprecated_member_use
                       value: _selectedBuilding,
+                      isExpanded: true,
                       decoration:
                           const InputDecoration(labelText: 'Gedung *'),
                       items: _buildings
                           .map((b) => DropdownMenuItem(
-                              value: b, child: Text('${b.kode} - ${b.nama}')))
+                              value: b,
+                              child: Text(
+                                '${b.kode} - ${b.nama}',
+                                overflow: TextOverflow.ellipsis,
+                              )))
                           .toList(),
                       onChanged: (b) {
                         setState(() => _selectedBuilding = b);
@@ -218,11 +223,16 @@ class _AdminRoomFormScreenState extends State<AdminRoomFormScreen> {
                     DropdownButtonFormField<FloorModel>(
                       // ignore: deprecated_member_use
                       value: _selectedFloor,
+                      isExpanded: true,
                       decoration:
                           const InputDecoration(labelText: 'Lantai *'),
                       items: _floors
                           .map((f) => DropdownMenuItem(
-                              value: f, child: Text(f.displayLabel)))
+                              value: f,
+                              child: Text(
+                                f.displayLabel,
+                                overflow: TextOverflow.ellipsis,
+                              )))
                           .toList(),
                       onChanged: (f) => setState(() => _selectedFloor = f),
                     ),
@@ -231,12 +241,16 @@ class _AdminRoomFormScreenState extends State<AdminRoomFormScreen> {
                     DropdownButtonFormField<String>(
                       // ignore: deprecated_member_use
                       value: _selectedTipe,
+                      isExpanded: true,
                       decoration:
                           const InputDecoration(labelText: 'Tipe *'),
                       items: _tipeList
                           .map((t) => DropdownMenuItem(
                               value: t,
-                              child: Text(t[0].toUpperCase() + t.substring(1))))
+                              child: Text(
+                                t[0].toUpperCase() + t.substring(1),
+                                overflow: TextOverflow.ellipsis,
+                              )))
                           .toList(),
                       onChanged: (t) => setState(() => _selectedTipe = t!),
                     ),
